@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Pontos · GeoPoint</title>
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho topo">
+      <div>
+        <p class="marca"><span>G</span>eoPoint</p>
+        <h1>Pontos geográficos</h1>
+        <p class="subtitulo">Consulte, cadastre e gerencie seus pontos</p>
+      </div>
+      <a href="formulario.html" class="botao">+ Novo ponto</a>
+    </header>
+
+    <section class="resumo" aria-label="Resumo">
+      <p class="resumo-rotulo">Resumo de pontos</p>
+      <p class="resumo-valor" id="total">—</p>
+      <p class="resumo-descricao">Pontos cadastrados na API</p>
+    </section>
+
+    <section>
+      <div class="busca">
+        <label for="campo-filtro" class="sr-only">Filtrar por nome ou descrição</label>
+        <svg class="icone-busca" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <input id="campo-filtro" type="search" placeholder="Pesquisar ponto por nome ou descrição" autocomplete="off" />
+      </div>
+      <p class="contagem escondido" id="contagem" aria-live="polite"></p>
+
+      <!-- Cada estado da tela tem seu elemento; o JS mostra/esconde -->
+      <p class="mensagem info" id="carregando">Carregando...</p>
+      <p class="mensagem erro escondido" id="erro" role="alert"></p>
+      <p class="mensagem info escondido" id="vazio">Nenhum ponto encontrado.</p>
+
+      <table class="escondido" id="tabela">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Descrição</th><th>Latitude</th><th>Longitude</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <nav class="navbar" id="navbar" aria-label="Principal"></nav>
+
+  <!-- A ordem importa: api.js e componentes.js antes do script da tela -->
+  <script src="js/api.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Detalhe do ponto · GeoPoint</title>
+</head>
+<body>
+  <main class="container">
+    <p class="mensagem info" id="carregando">Carregando...</p>
+
+    <section class="escondido" id="secao-erro">
+      <p class="mensagem erro" id="erro" role="alert"></p>
+      <a href="index.html">← Voltar para a lista</a>
+    </section>
+
+    <section class="detalhe escondido" id="secao-detalhe">
+      <a href="index.html" class="voltar">← Voltar</a>
+      <header class="cabecalho">
+        <p class="marca"><span>G</span>eoPoint</p>
+        <h1 id="nome"></h1>
+      </header>
+      <dl>
+        <dt>Descrição</dt><dd id="descricao"></dd>
+        <dt>Latitude</dt><dd id="latitude"></dd>
+        <dt>Longitude</dt><dd id="longitude"></dd>
+        <dt>Mapa</dt><dd><a id="link-mapa" href="#" target="_blank" rel="noopener">Abrir no OpenStreetMap</a></dd>
+        <dt>Código</dt><dd id="codigo"></dd>
+      </dl>
+      <div class="acoes">
+        <a href="#" class="botao" id="btn-editar">Editar</a>
+        <button type="button" class="botao botao-perigo" id="btn-excluir">Excluir</button>
+        <a href="index.html" class="botao botao-secundario">Voltar</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="navbar" id="navbar" aria-label="Principal"></nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/detalhe.js"></script>
+</body>
+</html>

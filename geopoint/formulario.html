@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Novo ponto · GeoPoint</title>
+</head>
+<body>
+  <main class="container">
+    <p class="mensagem info" id="carregando">Carregando ponto...</p>
+
+    <section class="escondido" id="secao-erro-carga">
+      <p class="mensagem erro" id="erro-carga" role="alert"></p>
+      <a href="index.html">← Voltar para a lista</a>
+    </section>
+
+    <section class="escondido" id="secao-form">
+      <header class="cabecalho">
+        <p class="marca"><span>G</span>eoPoint</p>
+        <h1 id="titulo">Novo ponto</h1>
+        <p class="subtitulo">Informe o nome e as coordenadas do ponto</p>
+      </header>
+
+      <p class="mensagem erro escondido" id="erro-form" role="alert"></p>
+
+      <form class="formulario" id="form-ponto" novalidate>
+        <div class="campo">
+          <label for="name">Nome *</label>
+          <input id="name" name="name" maxlength="100" autocomplete="off" aria-describedby="erro-name" />
+          <p class="campo-erro" id="erro-name"></p>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="latitude">Latitude * (-90 a 90)</label>
+            <input id="latitude" name="latitude" inputmode="decimal" autocomplete="off" placeholder="-28.2825" aria-describedby="erro-latitude" />
+            <p class="campo-erro" id="erro-latitude"></p>
+          </div>
+          <div class="campo">
+            <label for="longitude">Longitude * (-180 a 180)</label>
+            <input id="longitude" name="longitude" inputmode="decimal" autocomplete="off" placeholder="-52.7869" aria-describedby="erro-longitude" />
+            <p class="campo-erro" id="erro-longitude"></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="description">Descrição</label>
+          <textarea id="description" name="description" rows="4" maxlength="255" aria-describedby="erro-description"></textarea>
+          <p class="campo-erro" id="erro-description"></p>
+        </div>
+
+        <div class="formulario-acoes">
+          <button type="submit" class="botao" id="btn-salvar">Cadastrar</button>
+          <a href="index.html" class="botao botao-secundario">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="navbar" id="navbar" aria-label="Principal"></nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/formulario.js"></script>
+</body>
+</html>

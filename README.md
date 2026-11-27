@@ -24,13 +24,13 @@ O mesmo `formulario.html` serve para cadastrar e editar: com `?id=` carrega o po
 ## Estrutura
 ```
 ├── index.html / formulario.html / ponto.html
-├── css/style.css          ← estilo único, baseado no protótipo do Figma
+├── css/style.css          
 └── js/
-    ├── api.js             ← fetch + utilitários (URL base, status 204, erros)
-    ├── componentes.js     ← montarNavbar, criarIcone, criarBotao, criarCelula, criarLinhaPonto
-    ├── lista.js           ← listagem, filtro, exclusão
-    ├── formulario.js      ← cadastro/edição, validação
-    └── detalhe.js         ← detalhe, exclusão
+    ├── api.js             
+    ├── componentes.js    
+    ├── lista.js           
+    ├── formulario.js     
+    └── detalhe.js        
 ```
 
 ## O que foi implementado
